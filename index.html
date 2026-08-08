@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sowris Kumar Sripathy | Analytics Portfolio</title>
+<meta name="description" content="Analytics portfolio of Sowris Kumar Sripathy. MS Applied Analytics candidate at Columbia who turns marketing, e-commerce, and customer data into dashboards and decisions.">
+<meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1417" media="(prefers-color-scheme: dark)">
+
+<style>
+  :root {
+    --bg: #F2F4F3;
+    --surface: #FFFFFF;
+    --surface-2: #E9EDEC;
+    --text: #131C21;
+    --muted: #5A6B70;
+    --rule: #D8DEDD;
+    --accent: #0F5563;
+    --accent-soft: #E2EEF0;
+    --metric: #8A6212;
+    --shadow: 0 1px 2px rgba(19, 28, 33, .05), 0 8px 24px rgba(19, 28, 33, .05);
+
+    --sans: "Helvetica Neue", Helvetica, "Arial Nova", Arial, sans-serif;
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+    --rail: 168px;
+    --gutter: 40px;
+    --maxw: 1080px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1417;
+      --surface: #131D21;
+      --surface-2: #1A262A;
+      --text: #E4EAE9;
+      --muted: #8DA0A4;
+      --rule: #253337;
+      --accent: #63BCCC;
+      --accent-soft: #16323A;
+      --metric: #E0B366;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0D1417;
+    --surface: #131D21;
+    --surface-2: #1A262A;
+    --text: #E4EAE9;
+    --muted: #8DA0A4;
+    --rule: #253337;
+    --accent: #63BCCC;
+    --accent-soft: #16323A;
+    --metric: #E0B366;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+
+  :root[data-theme="light"] {
+    --bg: #F2F4F3;
+    --surface: #FFFFFF;
+    --surface-2: #E9EDEC;
+    --text: #131C21;
+    --muted: #5A6B70;
+    --rule: #D8DEDD;
+    --accent: #0F5563;
+    --accent-soft: #E2EEF0;
+    --metric: #8A6212;
+    --shadow: 0 1px 2px rgba(19, 28, 33, .05), 0 8px 24px rgba(19, 28, 33, .05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- top bar ---------- */
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; min-height: 54px;
+  }
+  .brand {
+    font-family: var(--sans); font-weight: 700; font-size: 14px;
+    letter-spacing: -.01em; color: var(--text); text-decoration: none;
+  }
+  .navlinks { display: flex; gap: 22px; flex-wrap: wrap; }
+  .navlinks a {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+  }
+  .navlinks a:hover { color: var(--accent); }
+  @media (max-width: 720px) { .navlinks { display: none; } }
+
+  /* read by screen readers, not shown on screen */
+  .vh {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* nav right side: links plus the theme toggle. The toggle sits outside
+     .navlinks so it survives the 720px rule above. */
+  .navright { display: flex; align-items: center; gap: 22px; }
+  .themetoggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; flex: none; padding: 0;
+    border: 1px solid var(--rule); border-radius: 999px;
+    background: var(--surface); color: var(--muted);
+    cursor: pointer; transition: color .15s, border-color .15s;
+  }
+  .themetoggle:hover { color: var(--accent); border-color: var(--accent); }
+  .themetoggle svg { width: 15px; height: 15px; fill: currentColor; display: block; }
+  /* Show the icon for the theme the button switches to, not the current one. */
+  .themetoggle .i-dark { display: block; }
+  .themetoggle .i-light { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .themetoggle .i-dark { display: none; }
+    .themetoggle .i-light { display: block; }
+  }
+  :root[data-theme="dark"] .themetoggle .i-dark { display: none; }
+  :root[data-theme="dark"] .themetoggle .i-light { display: block; }
+  :root[data-theme="light"] .themetoggle .i-dark { display: block; }
+  :root[data-theme="light"] .themetoggle .i-light { display: none; }
+
+  /* ---------- hero ---------- */
+
+  .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--rule); }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 22px;
+  }
+  h1 {
+    font-family: var(--sans); font-weight: 700;
+    font-size: clamp(38px, 6.4vw, 68px); line-height: 1.02;
+    letter-spacing: -.035em; margin: 0 0 8px; text-wrap: balance;
+  }
+  .hero .tagline {
+    font-family: var(--sans); font-weight: 500;
+    font-size: clamp(19px, 2.6vw, 25px); line-height: 1.28;
+    letter-spacing: -.017em; color: var(--accent);
+    margin: 0 0 26px; max-width: 20ch; text-wrap: balance;
+  }
+  .hero .intro { max-width: 62ch; margin: 0 0 30px; font-size: 18px; }
+  .hero .intro p { margin: 0 0 14px; }
+
+  /* proof strip: the three numbers a scanner reads in two seconds */
+  .proof {
+    display: flex; flex-wrap: wrap; gap: 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    margin: 0 0 28px; padding: 0;
+  }
+  .proof div {
+    padding: 14px 26px 14px 0; margin-right: 26px;
+    border-right: 1px solid var(--rule);
+  }
+  .proof div:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+  .proof b {
+    font-family: var(--sans); font-weight: 700; font-size: 25px;
+    letter-spacing: -.032em; color: var(--metric);
+    font-variant-numeric: tabular-nums; display: block; line-height: 1.1;
+  }
+  .proof span {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  @media (max-width: 560px) {
+    .proof div { border-right: none; padding: 10px 0; margin-right: 0; width: 100%; }
+  }
+
+  .interests {
+    font-size: 15.5px; color: var(--muted); margin: 22px 0 0; max-width: 62ch;
+  }
+  .interests b {
+    font-family: var(--mono); font-weight: 400; font-size: 10.5px;
+    letter-spacing: .1em; text-transform: uppercase;
+    display: block; margin-bottom: 5px; color: var(--muted);
+  }
+
+  /* how i work: three principles, public version only */
+  .principles { display: grid; gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .principle { background: var(--surface); padding: 21px 23px; }
+  .principle h3 { font-size: 18px; margin-bottom: 7px; color: var(--accent); }
+  .principle p { font-size: 16px; margin: 0; }
+
+  .contactrow { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .02em;
+    text-decoration: none; color: var(--text);
+    border: 1px solid var(--rule); background: var(--surface);
+    padding: 7px 13px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 7px;
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  button.chip { cursor: pointer; line-height: 1.4; }
+  .chip.copied { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* resume viewer */
+  .rmodal {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(8, 14, 16, .62);
+    display: none; align-items: center; justify-content: center; padding: 22px;
+  }
+  .rmodal.open { display: flex; }
+  .rmodal-inner {
+    background: var(--surface); border-radius: 8px; overflow: hidden;
+    width: min(940px, 100%); height: min(88vh, 100%);
+    display: flex; flex-direction: column;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .38);
+  }
+  .rmodal-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+    padding: 12px 14px; border-bottom: 1px solid var(--rule);
+  }
+  .rmodal-bar .who {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .rmodal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rmodal-body { overflow-y: auto; flex: 1; min-height: 0; background: var(--surface); }
+
+  /* The real PDF. Browsers that cannot show a PDF inline, which is most phones,
+     render the .rdoc fallback inside this same box instead, so it scrolls. */
+  .rpdf {
+    display: block; width: 100%; height: 100%; border: 0;
+    overflow-y: auto; background: var(--surface);
+  }
+
+  /* the resume, rendered as real text so it works everywhere */
+  .rdoc { padding: 30px 34px 38px; max-width: 780px; margin: 0 auto; }
+  @media (max-width: 620px) { .rdoc { padding: 22px 20px 30px; } }
+  .rdoc h3 {
+    font-family: var(--sans); font-weight: 700; font-size: 25px;
+    letter-spacing: -.03em; text-align: center; margin: 0 0 6px;
+  }
+  .rdoc .rcontact {
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    text-align: center; margin: 0 0 16px; line-height: 1.7;
+  }
+  .rdoc .rsummary { font-size: 15px; line-height: 1.5; margin: 0 0 4px; max-width: none; }
+  .rdoc h4 {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent);
+    border-bottom: 1px solid var(--rule);
+    margin: 22px 0 11px; padding-bottom: 5px; font-weight: 400;
+  }
+  .rrole {
+    display: flex; justify-content: space-between; gap: 14px;
+    flex-wrap: wrap; align-items: baseline; margin-bottom: 5px;
+  }
+  .rrole b { font-family: var(--sans); font-size: 15px; letter-spacing: -.01em; }
+  .rrole span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .rdoc ul { margin: 0 0 13px; padding-left: 0; list-style: none; }
+  .rdoc li {
+    position: relative; padding-left: 15px; margin-bottom: 5px;
+    font-size: 14.5px; line-height: 1.47; max-width: none;
+  }
+  .rdoc li::before {
+    content: ""; position: absolute; left: 1px; top: .66em;
+    width: 5px; height: 1.5px; background: var(--accent);
+  }
+  .rdoc .rline { font-size: 14.5px; line-height: 1.55; margin: 0 0 5px; max-width: none; }
+  .rdoc .rline b { font-family: var(--sans); }
+  .chip svg { width: 13px; height: 13px; fill: currentColor; flex: none; }
+
+  /* ---------- section scaffold ---------- */
+
+  section { border-bottom: 1px solid var(--rule); }
+  section > .wrap {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: var(--gutter);
+    padding-top: 62px; padding-bottom: 62px;
+  }
+  @media (max-width: 880px) {
+    section > .wrap { grid-template-columns: 1fr; gap: 22px; }
+  }
+  section[id] { scroll-margin-top: 56px; }
+
+  .rail { position: relative; }
+  .rail .label {
+    position: sticky; top: 78px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); line-height: 1.5;
+  }
+  .rail .label::before {
+    content: ""; display: block; width: 26px; height: 2px;
+    background: var(--accent); margin-bottom: 10px;
+  }
+  @media (max-width: 880px) { .rail .label { position: static; } }
+
+  h2 {
+    font-family: var(--sans); font-weight: 700;
+    font-size: clamp(27px, 3.6vw, 38px); line-height: 1.08;
+    letter-spacing: -.028em; margin: 0 0 6px; text-wrap: balance;
+  }
+  .deck {
+    font-size: 18px; color: var(--muted);
+    margin: 0 0 30px; max-width: 60ch;
+  }
+  h3 {
+    font-family: var(--sans); font-weight: 600; font-size: 19px;
+    letter-spacing: -.014em; line-height: 1.25; margin: 0 0 8px;
+  }
+  .sublabel {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 0 0 9px;
+  }
+  p { margin: 0 0 15px; max-width: 66ch; }
+  p:last-child { margin-bottom: 0; }
+
+  ul.tight { margin: 0 0 15px; padding-left: 0; list-style: none; max-width: 66ch; }
+  ul.tight li {
+    position: relative; padding-left: 20px; margin-bottom: 10px;
+  }
+  ul.tight li::before {
+    content: ""; position: absolute; left: 2px; top: .68em;
+    width: 6px; height: 1.5px; background: var(--accent);
+  }
+
+  /* framework tag */
+  .fw {
+    display: inline-block;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 3px; padding: 3px 7px;
+    vertical-align: middle; white-space: nowrap;
+  }
+  .qline {
+    font-family: var(--serif); font-style: italic;
+    font-size: 15px; color: var(--muted); margin: 0 0 12px;
+  }
+
+  /* ---------- case study ---------- */
+
+  .metrics {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); border-radius: 6px;
+    overflow: hidden; margin: 0 0 32px;
+  }
+  @media (max-width: 620px) { .metrics { grid-template-columns: 1fr; } }
+  .metric { background: var(--surface); padding: 18px 20px; }
+  .metric .n {
+    font-family: var(--sans); font-weight: 700;
+    font-size: 31px; letter-spacing: -.035em; line-height: 1.05;
+    color: var(--metric); font-variant-numeric: tabular-nums;
+    display: block; margin-bottom: 5px;
+  }
+  .metric .k {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--muted); line-height: 1.45;
+  }
+
+  .block { margin: 0 0 30px; }
+  .block:last-child { margin-bottom: 0; }
+
+  .exhibit {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 22px 24px; margin-top: 34px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ---------- story cards ---------- */
+
+  .stories { display: flex; flex-direction: column; gap: 18px; }
+  .story {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 24px 26px; box-shadow: var(--shadow);
+  }
+  .story .head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; margin-bottom: 4px;
+  }
+  .star { display: grid; gap: 13px; margin-top: 16px; }
+  .star > div {
+    display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px;
+  }
+  @media (max-width: 620px) {
+    .star > div { grid-template-columns: 1fr; gap: 4px; }
+  }
+  .star .k {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); padding-top: .32em;
+  }
+  .star p { margin: 0; max-width: 62ch; }
+  .takeaway {
+    margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--rule);
+    font-size: 16px;
+  }
+  .takeaway strong {
+    font-family: var(--mono); font-weight: 400; font-size: 10.5px;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    display: block; margin-bottom: 6px;
+  }
+
+  /* ---------- timeline ---------- */
+
+  .timeline {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); border-radius: 6px;
+    overflow: hidden; margin: 0 0 34px;
+  }
+  @media (max-width: 780px) { .timeline { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .timeline { grid-template-columns: 1fr; } }
+  .tstep { background: var(--surface); padding: 17px 18px 19px; }
+  .tstep .when {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+    display: block; margin-bottom: 9px;
+  }
+  .tstep ul { margin: 0; padding-left: 0; list-style: none; }
+  .tstep li {
+    font-size: 15px; line-height: 1.45; color: var(--text);
+    margin-bottom: 8px; padding-left: 13px; position: relative;
+  }
+  .tstep li:last-child { margin-bottom: 0; }
+  .tstep li::before {
+    content: ""; position: absolute; left: 0; top: .6em;
+    width: 5px; height: 1.5px; background: var(--muted);
+  }
+
+  .experiments { display: grid; gap: 16px; margin: 0 0 34px; }
+  @media (min-width: 900px) { .experiments { grid-template-columns: repeat(3, 1fr); } }
+  .exp {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 20px 21px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+  }
+  .exp h4 {
+    font-family: var(--sans); font-weight: 600; font-size: 17px;
+    letter-spacing: -.014em; line-height: 1.24; margin: 0 0 14px;
+  }
+  .exp dl { margin: 0; display: grid; gap: 11px; }
+  .exp dt {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
+  }
+  .exp dd { margin: 0; font-size: 15.5px; line-height: 1.48; }
+
+  .belong { display: grid; gap: 18px; }
+  @media (min-width: 820px) { .belong { grid-template-columns: 1fr 1fr; } }
+  .panel {
+    background: var(--surface-2); border-radius: 6px; padding: 21px 23px;
+  }
+  .panel h4 {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 0 0 13px; font-weight: 400;
+  }
+  .panel ul.tight li { font-size: 16px; }
+  .panel ul.tight li:last-child { margin-bottom: 0; }
+
+  /* ---------- projects ---------- */
+
+  .projects { display: grid; gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  @media (min-width: 760px) { .projects { grid-template-columns: 1fr 1fr; } }
+  .proj { background: var(--surface); padding: 20px 22px; }
+  .proj .when {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 7px;
+  }
+  .proj h3 { font-size: 17.5px; margin-bottom: 7px; }
+  .proj p { font-size: 15.5px; line-height: 1.5; margin: 0; color: var(--text); }
+  .proj .impact {
+    display: block; margin-top: 9px; font-family: var(--mono);
+    font-size: 12px; color: var(--metric); font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- skills ---------- */
+
+  .skills { display: grid; gap: 20px; }
+  @media (min-width: 760px) { .skills { grid-template-columns: 1fr 1fr; } }
+  .skillgroup h4 {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 0 0 11px; font-weight: 400;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    font-family: var(--sans); font-size: 13.5px; letter-spacing: -.005em;
+    border: 1px solid var(--rule); background: var(--surface);
+    padding: 5px 11px; border-radius: 4px;
+  }
+
+  /* ---------- credentials ---------- */
+
+  .creds { display: grid; gap: 0; }
+  .cred {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr);
+    gap: 20px; padding: 16px 0; border-top: 1px solid var(--rule);
+  }
+  .cred:first-child { border-top: none; padding-top: 0; }
+  @media (max-width: 620px) {
+    .cred { grid-template-columns: 1fr; gap: 3px; }
+  }
+  .cred .when {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .04em;
+    color: var(--muted); padding-top: .3em; font-variant-numeric: tabular-nums;
+  }
+  .cred h3 { font-size: 17px; margin-bottom: 3px; }
+  .cred p { font-size: 15.5px; color: var(--muted); margin: 0; }
+
+  /* ---------- footer ---------- */
+
+  footer { padding: 46px 0 60px; }
+  footer .wrap { display: flex; flex-direction: column; gap: 20px; }
+  .footnote { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .03em; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<script>
+  /* Runs before the page paints. A saved choice wins over the system setting.
+     No saved choice means follow the system, which is the default. */
+  (function () {
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Sowris Kumar Sripathy</a>
+    <div class="navright">
+      <nav class="navlinks">
+        <a href="#casestudy">Case Study</a>
+        <a href="#projects">Projects</a>
+        <a href="#howiwork">How I Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#credentials">Credentials</a>
+      </nav>
+      <button class="themetoggle" type="button" id="themeToggle" title="Switch theme">
+        <span class="vh" id="themeLabel">Switch to dark mode</span>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.3 0-.6-.05-.9A7 7 0 0 1 12.9 3.05C12.6 3 12.3 3 12 3z"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-14a1 1 0 0 1 1 1v1.5a1 1 0 0 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1V20a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1zM3 12a1 1 0 0 1 1-1h1.5a1 1 0 0 1 0 2H4a1 1 0 0 1-1-1zm15 0a1 1 0 0 1 1-1h1a1 1 0 0 1 0 2h-1a1 1 0 0 1-1-1zM5.6 5.6a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1-1.4 1.4l-1-1a1 1 0 0 1 0-1.4zm10.4 10.4a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1-1.4 1.4l-1-1a1 1 0 0 1 0-1.4zM18.4 5.6a1 1 0 0 1 0 1.4l-1 1A1 1 0 0 1 16 6.6l1-1a1 1 0 0 1 1.4 0zM8 16a1 1 0 0 1 0 1.4l-1 1a1 1 0 0 1-1.4-1.4l1-1A1 1 0 0 1 8 16z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Analytics &middot; Applied AI &middot; New York City</p>
+    <h1>Sowris Kumar Sripathy</h1>
+    <p class="tagline">I turn messy business data into things people actually use.</p>
+    <div class="proof">
+      <div><b>123M+</b><span>Customer records analyzed</span></div>
+      <div><b>11</b><span>Live data sources in production</span></div>
+      <div><b>~5 hrs</b><span>Per week returned to a team</span></div>
+    </div>
+
+    <div class="intro">
+      <p>I came to analytics from a computer science background and stayed for the part most
+      people skip: the last mile, where a finding has to reach someone who can act on it. My
+      projects start with a question the business cannot answer yet and end with a dashboard, a
+      pipeline, or a tool that answers it without me in the room.</p>
+      <p>I am an Analyst Intern at SLAM Media Inc. in New York, June 2026 to present, running
+      marketing and e-commerce reporting across 11 data sources and building AI tools on top of
+      them. I finish my MS in Applied Analytics at Columbia in December 2026, and I am looking
+      for analytics and data scientist roles starting January 2027.</p>
+    </div>
+    <div class="contactrow">
+      <a class="chip" href="https://www.linkedin.com/in/sowris-kumar/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.96-1.8-2.96-1.8 0-2.08 1.4-2.08 2.86V21H9z"/></svg>
+        LinkedIn
+      </a>
+      <a class="chip" href="https://github.com/SowrisKumar" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.57v-2c-3.35.73-4.05-1.6-4.05-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.1-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.4 1.24-3.24-.13-.3-.54-1.53.11-3.18 0 0 1-.32 3.3 1.24a11.5 11.5 0 0 1 6 0c2.3-1.56 3.3-1.24 3.3-1.24.65 1.65.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.24 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .31.21.68.81.57A12 12 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+      <button class="chip" type="button" data-copy="ss7631@columbia.edu" title="Click to copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v.4l-10 5.9L2 5.9zM2 8.1V18a1.5 1.5 0 0 0 1.5 1.5h17A1.5 1.5 0 0 0 22 18V8.1l-9.5 5.6a1 1 0 0 1-1 0z"/></svg>
+        <span class="lbl">ss7631@columbia.edu</span>
+      </button>
+      <button class="chip" type="button" data-copy="sowriskumar@gmail.com" title="Click to copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v.4l-10 5.9L2 5.9zM2 8.1V18a1.5 1.5 0 0 0 1.5 1.5h17A1.5 1.5 0 0 0 22 18V8.1l-9.5 5.6a1 1 0 0 1-1 0z"/></svg>
+        <span class="lbl">sowriskumar@gmail.com</span>
+      </button>
+      <button class="chip" type="button" data-copy="+1 408 650 2149" title="Click to copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+        <span class="lbl">+1 408 650 2149</span>
+      </button>
+      <button class="chip" type="button" id="resumeOpen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1zM4 19h16v2H4z"/></svg>
+        <span class="lbl">Resume</span>
+      </button>
+    </div>
+
+    <p class="interests">
+      <b>Outside the work</b>
+      Sports analytics, basketball, Formula 1, and anime. I volunteered as a teacher with the
+      Becoming I Foundation through my undergraduate years, and earned the Chinmaya Bal Sevak
+      Award in school for 300 hours of community service.
+    </p>
+  </div>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<section id="casestudy">
+  <div class="wrap">
+    <div class="rail">
+      
+      <div class="label">Featured Work</div>
+    </div>
+    <div>
+      <h2>Ask the Data in Plain English</h2>
+      <p class="deck">An AI reporting assistant that let a whole company query 11 data sources
+      from Slack, without opening a single dashboard. Built at SLAM Media Inc.</p>
+
+      <div class="metrics">
+        <div class="metric"><span class="n">11</span><span class="k">Data sources connected</span></div>
+        <div class="metric"><span class="n">~5 hrs</span><span class="k">Per week returned to the team</span></div>
+        <div class="metric"><span class="n">20+</span><span class="k">Dashboards it replaced the need to open</span></div>
+      </div>
+
+      <div class="block">
+        <p class="sublabel">The problem</p>
+        <p>SLAM's reporting runs on a Databox stack pulling from 11 sources, including Shopify,
+        Zendesk, Google Ads, Facebook Ads, and GA4. That is hundreds of thousands of records a
+        month. I built and maintained more than 20 dashboards on top of it.</p>
+        <p>The problem was never missing data. It was access. To get a number, you had to know
+        which dashboard held it, open it, and read it correctly. Most people skipped all of that
+        and just asked me. I was spending hours every week answering questions the data had
+        already answered.</p>
+      </div>
+
+      <div class="block">
+        <p class="sublabel">My role and what I did</p>
+        <ul class="tight">
+          <li><strong>Built the integration.</strong> I connected the Databox metric layer to an
+          AI model and delivered it through Slack, so anyone could ask for a number in plain
+          language and get it back in the channel they already work in.</li>
+          <li><strong>Designed the evaluation framework first.</strong> Before scaling it up I
+          wrote a fixed set of question types with known correct answers, so I could measure
+          whether the assistant was right and not just whether it was fast.</li>
+          <li><strong>Researched the cost.</strong> I compared API pricing across models so the
+          running cost stayed defensible for a team this size, and documented the tradeoff
+          between answer quality and spend.</li>
+          <li><strong>Worked around what I did not control.</strong> Progress depended on API
+          keys and account permissions held by other people. I sequenced the build so the parts
+          that needed no access got done while approvals came through.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <p class="sublabel">The outcome</p>
+        <ul class="tight">
+          <li>About 5 hours a week of manual metric lookups removed for the team.</li>
+          <li>Business metrics across all 11 sources became queryable in plain language, with no
+          dashboard training required.</li>
+          <li>Non-technical teammates now pull their own numbers instead of filing a request and
+          waiting.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <p class="sublabel">Why this project matters to me </p>
+        <p>Before this, my work made data easier for me to read. This project made data easier
+        for everyone else to read, and it keeps working when I am not there. That is the
+        difference between doing analysis and leaving something behind, and it is the kind of
+        work I want more of.</p>
+      </div>
+
+      <div class="exhibit">
+        <p class="sublabel">Second exhibit</p>
+        <h3>Turning 20,000+ Instagram Posts Into Structured Data</h3>
+        <p>SLAM's flagship Instagram account holds more than 20,000 posts full of information
+        about athletes, teams, brands, and sports, none of it in a form anyone could count. I
+        built an AI pipeline to extract that information from images and captions, then validated
+        the output against source data. Adding confidence scoring and human-review flagging
+        raised extraction reliability to about 85%. I also built the visuals that let leadership
+        use the results without needing to know how the pipeline worked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+
+
+<!-- ============ SECTION 3 ============ -->
+
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="rail"><div class="label">Selected Work</div></div>
+    <div>
+      <h2>Selected Projects</h2>
+      <p class="deck">Analytics, simulation, and machine learning work from Columbia, VIT, and my
+      own time.</p>
+
+      <div class="projects">
+        <div class="proj">
+          <span class="when">May 2026 to present &middot; Columbia Capstone &middot; Swift/JBS Brazil</span>
+          <h3>Found the 69K Customers Worth Converting, Inside 123M Records</h3>
+          <p>Project Manager and Data Scientist on an 8-person team for Brazil's largest meat
+          retailer. Only 3% of a 5M customer base shopped both online and in store. I analyzed
+          123M+ records across 25 months and 17 tables and showed the bottleneck was conversion
+          inflow, not retention, then built the targeting framework to fix it.</p>
+          <span class="impact">69K target segment converting at 6.4x the base rate</span>
+        </div>
+        <div class="proj">
+          <span class="when">Mar to Apr 2026</span>
+          <h3>Proved Reddit Sentiment Predicts Risk, Not Returns</h3>
+          <p>NLP pipeline over 430K+ Reddit posts and 30 S&amp;P 500 companies, built into a
+          ~18.7K observation firm-day panel. VADER scoring, fixed-effects regression, Random
+          Forest and XGBoost with rolling-window validation to eliminate leakage. Simple linear
+          models beat the machine learning ones on noisy financial data.</p>
+          <span class="impact">Explains ~13% of volatility variance, no reliable return signal</span>
+        </div>
+        <div class="proj">
+          <span class="when">Mar to Apr 2026</span>
+          <h3>Cut Intersection Wait Times 25 to 30% in Simulation</h3>
+          <p>Discrete event simulation in Python and SimPy modeling the NYC Vision Zero left turn
+          ban at a Midtown intersection, parameterized with real NYC DOT, FHWA, and NYPD collision
+          data across 30 stochastic replications and 4 what-if scenarios.</p>
+          <span class="impact">25 to 30% lower wait time, validated at p &lt; 0.001</span>
+        </div>
+        <div class="proj">
+          <span class="when">Oct to Dec 2025</span>
+          <h3>Estimated Real-Time Foot Traffic Across 90+ NYC Zones</h3>
+          <p>End to end pipeline joining three public transit datasets, CitiBike, MTA ridership,
+          and taxi trips, into one congestion model. Relational schema design plus optimized SQL
+          and PySpark, surfaced through an interactive dashboard for urban planning decisions.</p>
+          <span class="impact">10M+ trip records processed</span>
+        </div>
+        <div class="proj">
+          <span class="when">Oct to Nov 2025</span>
+          <h3>Identified the Three Drivers Behind Customer Churn</h3>
+          <p>Tableau and Python dashboard analyzing NPS, churn, and service recovery cost for a
+          logistics operation. Quantified package damage, delivery delays, and tracking accuracy
+          as the drivers, through correlation and regression analysis, then prioritized the fixes.</p>
+          <span class="impact">Recommendations projected to cut churn cost ~15%</span>
+        </div>
+        <div class="proj">
+          <span class="when">Jan to Apr 2025 &middot; VIT</span>
+          <h3>Caught Spoofed Faces and Deepfakes in Under 50ms</h3>
+          <p>Dual-module computer vision system for real-time biometric security. MobileNet CNN
+          for anti-spoofing and ResNeXt-101 with LSTM for deepfake detection, joined by a
+          confidence-based fusion layer, trained on ASVspoof, FaceForensics++, and DFDC, deployed
+          as a live Streamlit app.</p>
+          <span class="impact">96.1% and 94.3% accuracy, ~20ms and ~50ms per frame</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW I WORK (public only) ============ -->
+<section id="howiwork">
+  <div class="wrap">
+    <div class="rail"><div class="label">How I Work</div></div>
+    <div>
+      <h2>Three Things I Hold To</h2>
+      <p class="deck">Every one of these came out of a project on this page, not off a list.</p>
+      <div class="principles">
+        <div class="principle">
+          <h3>I build for the person who does not write SQL.</h3>
+          <p>The Slack assistant exists because knowing which dashboard holds a number is a
+          barrier, and most people will just ask a human instead. Analysis that only I can reach
+          is analysis that has not landed yet.</p>
+        </div>
+        <div class="principle">
+          <h3>I test my own output before I trust it.</h3>
+          <p>On the Instagram pipeline, building the extraction was the easy half. The half that
+          mattered was measuring it against source data, scoring confidence, and flagging the
+          weak results for a human instead of letting them pass quietly at ~85% accuracy.</p>
+        </div>
+        <div class="principle">
+          <h3>I report the number I found, not the one I wanted.</h3>
+          <p>The Reddit project would have been a better story if sentiment predicted returns. It
+          did not. Calling it a risk signal made it smaller and made it usable, and I would rather
+          hand someone a smaller true finding than a bigger one they cannot rely on.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="rail"><div class="label">Toolkit</div></div>
+    <div>
+      <h2>Skills and Tools</h2>
+      <p class="deck">What I actually use, grouped by what I use it for.</p>
+      <div class="skills">
+        <div class="skillgroup">
+          <h4>Programming and querying</h4>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span>
+            <span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">PySpark</span>
+            <span class="tag">SimPy</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Analytics and BI</h4>
+          <div class="tags">
+            <span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Databox</span>
+            <span class="tag">GA4</span><span class="tag">Excel (PivotTables, dashboards)</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Databases</h4>
+          <div class="tags">
+            <span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Neo4j</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Machine learning and AI</h4>
+          <div class="tags">
+            <span class="tag">TensorFlow</span><span class="tag">scikit-learn</span>
+            <span class="tag">XGBoost</span><span class="tag">LLM pipelines</span>
+            <span class="tag">NLP and VADER</span><span class="tag">CNN and transfer learning</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Visualization</h4>
+          <div class="tags">
+            <span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
+            <span class="tag">Dashboard design</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Marketing and e-commerce</h4>
+          <div class="tags">
+            <span class="tag">Google Ads</span><span class="tag">Meta Ads</span><span class="tag">Shopify</span>
+            <span class="tag">Zendesk</span><span class="tag">ROAS and conversion analysis</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Methods</h4>
+          <div class="tags">
+            <span class="tag">Fixed-effects regression</span><span class="tag">Discrete event simulation</span>
+            <span class="tag">RFV segmentation</span><span class="tag">Hypothesis testing</span>
+            <span class="tag">Model evaluation design</span><span class="tag">EDA and data cleaning</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Working style</h4>
+          <div class="tags">
+            <span class="tag">Cross-functional delivery</span><span class="tag">Stakeholder reporting</span>
+            <span class="tag">Project management</span><span class="tag">Plain-language translation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS ============ -->
+<section id="credentials">
+  <div class="wrap">
+    <div class="rail"><div class="label">Background</div></div>
+    <div>
+      <h2>Education and Credentials</h2>
+      <div class="creds">
+        <div class="cred">
+          <span class="when">Jul 2025 to Dec 2026</span>
+          <div>
+            <h3>Columbia University</h3>
+            <p>MS, Applied Analytics</p>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">2021 to 2025</span>
+          <div>
+            <h3>Vellore Institute of Technology</h3>
+            <p>BTech, Computer Science</p>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">Apr 2025</span>
+          <div>
+            <h3>Published: Enhanced Transfer Learning and CNN Approach for Brain Tumor Detection</h3>
+            <p>Springer Nature, Sustainable Data Management, Studies in Big Data Vol. 171.
+            Benchmarked a custom CNN against LeNet, VGG16, and MobileNet, reaching up to 98% test
+            accuracy on MRI classification.</p>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">Dec 2025</span>
+          <div>
+            <h3>Deloitte Australia, Data Analytics Job Simulation</h3>
+            <p>Forage</p>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">Dec 2023</span>
+          <div>
+            <h3>Certified Ethical Hacker (CEH)</h3>
+            <p>EC-Council</p>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">Dec 2023</span>
+          <div>
+            <h3>Artificial Intelligence and Machine Learning</h3>
+            <p>Powered by Google Developers, SmartInternz</p>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">Undergrad</span>
+          <div>
+            <h3>Volunteer Teacher, Becoming I Foundation</h3>
+            <p>Taught alongside my undergraduate degree at VIT.</p>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">School</span>
+          <div>
+            <h3>NCC Captain and Flag Bearer</h3>
+            <p>Also captained the school table tennis and basketball teams.</p>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">School</span>
+          <div>
+            <h3>Chinmaya Bal Sevak Award</h3>
+            <p>Awarded for 300 hours of community service.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="contactrow">
+      <a class="chip" href="https://www.linkedin.com/in/sowris-kumar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="chip" href="https://github.com/SowrisKumar" target="_blank" rel="noopener">GitHub</a>
+      <button class="chip" type="button" data-copy="ss7631@columbia.edu" title="Click to copy"><span class="lbl">ss7631@columbia.edu</span></button>
+      <button class="chip" type="button" data-copy="sowriskumar@gmail.com" title="Click to copy"><span class="lbl">sowriskumar@gmail.com</span></button>
+      <button class="chip" type="button" data-copy="+1 408 650 2149" title="Click to copy"><span class="lbl">+1 408 650 2149</span></button>
+    </div>
+  </div>
+</footer>
+
+<div class="rmodal" id="resumeModal" role="dialog" aria-modal="true" aria-label="Resume">
+  <div class="rmodal-inner">
+    <div class="rmodal-bar">
+      <span class="who">Sowris Kumar Sripathy &middot; Resume</span>
+      <span class="rmodal-actions">
+        <a class="chip" href="Sowris_Kumar_Sripathy_Resume.pdf" download="Sowris_Kumar_Sripathy_Resume.pdf">Download PDF</a>
+        <button class="chip" type="button" id="resumeCopy"><span class="lbl">Copy as text</span></button>
+        <button class="chip" type="button" id="resumeClose">Close</button>
+      </span>
+    </div>
+    <div class="rmodal-body">
+      <object class="rpdf" data="Sowris_Kumar_Sripathy_Resume.pdf" type="application/pdf" aria-label="Resume PDF">
+      <article class="rdoc">
+        <h3>Sowris Kumar Sripathy</h3>
+        <p class="rcontact">
+          New York, NY &middot; +1 408 650 2149 &middot; sowriskumar@gmail.com<br>
+          linkedin.com/in/sowris-kumar &middot; github.com/SowrisKumar
+        </p>
+        <p class="rsummary">MS Applied Analytics candidate (Columbia) and analyst who turns
+        marketing, e-commerce, and customer data into dashboards and decisions. Strong in SQL,
+        Excel, Tableau, Power BI, Python, and marketing analytics (Google Ads, Meta Ads, GA4,
+        Shopify), with published analytical research.</p>
+
+        <h4>Experience</h4>
+        <div class="rrole">
+          <b>Analyst Intern, SLAM Media Inc.</b>
+          <span>New York, NY &middot; June 2026 to present</span>
+        </div>
+        <ul>
+          <li>Analyze marketing and e-commerce performance across Shopify, Google Ads, Facebook
+          Ads, and GA4, 10+ integrated Databox sources, tracking ad spend, ROAS, conversion, and
+          revenue to guide budget and campaign decisions.</li>
+          <li>Maintain 20+ Databox dashboards and recurring reports spanning sales, paid
+          marketing, web analytics, and Zendesk support for leadership decision-making.</li>
+          <li>Automated an AI-powered Databox-to-Slack integration enabling plain-language metric
+          queries, cutting manual lookups by ~5 hrs/week.</li>
+          <li>Developed an AI pipeline structuring content from SLAM's flagship Instagram
+          (20k+ posts) into queryable entity data: athletes, teams, brands, and sports.</li>
+        </ul>
+        <div class="rrole">
+          <b>Data Science Intern, [24]7.ai</b>
+          <span>Nov 2023 to Feb 2024</span>
+        </div>
+        <ul>
+          <li>Engineered perceptron and L-layer neural networks from scratch in Python and NumPy,
+          benchmarking 3 activation functions in TensorFlow to study performance and training
+          stability.</li>
+        </ul>
+
+        <h4>Selected Projects</h4>
+        <div class="rrole"><b>Omnichannel Growth Strategy, Swift/JBS Brazil (Columbia Capstone)</b></div>
+        <ul>
+          <li>Analyzed 123M+ customer records across 25 months to identify barriers to omnichannel
+          adoption, revealing that low conversion inflow, not retention, was the primary growth
+          bottleneck.</li>
+          <li>Developed a customer prioritization framework for 2.57M customers, identifying a
+          69K-customer target segment that achieved a 6.4x higher conversion rate than the overall
+          customer base.</li>
+          <li>Delivered a data-driven CRM targeting strategy supporting an increase in omnichannel
+          penetration from 3% to 6%, quantifying a path to ~83.5K additional omnichannel
+          customers.</li>
+        </ul>
+        <div class="rrole"><b>Customer Experience &amp; NPS Analytics Dashboard</b></div>
+        <ul>
+          <li>Designed an interactive dashboard analyzing NPS, churn, and service-recovery costs,
+          quantifying 3 satisfaction drivers via regression and prioritizing fixes projected to cut
+          churn-related costs ~15%.</li>
+        </ul>
+        <div class="rrole"><b>Urban Foot Traffic Analytics</b></div>
+        <ul>
+          <li>Engineered an end-to-end pipeline integrating 3 public datasets (CitiBike, MTA,
+          taxi) to compute zone and time-level congestion metrics across 90+ NYC zones.</li>
+        </ul>
+        <div class="rrole"><b>Construction &amp; HR Analytics Dashboards</b></div>
+        <ul>
+          <li>Modeled Excel KPI dashboards across 4 datasets each, budget variance, invoice aging,
+          headcount, with rule-based data-quality checks flagging duplicates and missing
+          values.</li>
+        </ul>
+
+        <h4>Technical Skills</h4>
+        <p class="rline"><b>Analytics &amp; BI:</b> Tableau, Power BI, Excel (PivotTables, dashboards), Databox, GA4</p>
+        <p class="rline"><b>Marketing &amp; E-commerce:</b> Google Ads, Facebook/Meta Ads, Shopify, ROAS &amp; conversion analysis</p>
+        <p class="rline"><b>Programming &amp; Querying:</b> SQL, Python (Pandas, NumPy, Matplotlib, Seaborn), Java</p>
+        <p class="rline"><b>Methods:</b> EDA, statistical modeling, regression &amp; correlation, hypothesis testing, data cleaning, KPI reporting</p>
+        <p class="rline"><b>Databases:</b> PostgreSQL, MongoDB, Neo4j</p>
+
+        <h4>Education</h4>
+        <div class="rrole">
+          <b>Columbia University, M.S., Applied Analytics</b>
+          <span>New York, NY &middot; Expected Dec 2026</span>
+        </div>
+        <div class="rrole">
+          <b>Vellore Institute of Technology, B.Tech, Computer Science Engineering</b>
+          <span>India &middot; May 2025</span>
+        </div>
+
+        <h4>Additional</h4>
+        <p class="rline"><b>Certifications:</b> Deloitte Data Analytics Job Simulation (2025); AI &amp; Machine Learning, Google Developers / SmartInternz (2023)</p>
+        <p class="rline"><b>Publication:</b> CNN brain-tumor detection, Springer Studies in Big Data, Vol. 171 (2025)</p>
+        <p class="rline"><b>Activities:</b> Volunteer at Becoming I Foundation and Chinmaya Bal Sevak; interests in Sports Analytics, Basketball, F1, Anime</p>
+      </article>
+      </object>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- click to copy, instead of opening a mail client ---- */
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return Promise.reject();
+  }
+
+  function copyFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function flash(btn, message) {
+    var lbl = btn.querySelector(".lbl");
+    if (!lbl || btn.dataset.busy) return;
+    btn.dataset.busy = "1";
+    var original = lbl.textContent;
+    lbl.textContent = message;
+    btn.classList.add("copied");
+    setTimeout(function () {
+      lbl.textContent = original;
+      btn.classList.remove("copied");
+      delete btn.dataset.busy;
+    }, 1400);
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    var value = btn.getAttribute("data-copy");
+    copyText(value)
+      .then(function () { flash(btn, "Copied"); })
+      .catch(function () {
+        flash(btn, copyFallback(value) ? "Copied" : value);
+      });
+  });
+
+  /* ---- theme toggle ----
+     The pre-paint script in the head applies a saved choice. This only handles
+     the click. With nothing saved the page follows the system setting. */
+
+  var themeBtn = document.getElementById("themeToggle");
+  var themeLabel = document.getElementById("themeLabel");
+
+  function systemPrefersDark() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function currentTheme() {
+    var set = document.documentElement.getAttribute("data-theme");
+    if (set === "dark" || set === "light") return set;
+    return systemPrefersDark() ? "dark" : "light";
+  }
+
+  function syncThemeLabel() {
+    if (!themeLabel) return;
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    themeLabel.textContent = "Switch to " + next + " mode";
+  }
+
+  if (themeBtn) {
+    syncThemeLabel();
+    themeBtn.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      syncThemeLabel();
+    });
+    /* Keep the label honest if the system flips while the page is open and
+       the visitor has not made a choice of their own. */
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", syncThemeLabel);
+    }
+  }
+
+  /* ---- resume viewer ----
+     The real PDF loads in an <object>. Browsers that cannot show a PDF inline,
+     which is most phones, render the .rdoc fallback inside it instead. Either
+     way .rdoc stays in the DOM, so Copy as text keeps working. */
+
+  var modal = document.getElementById("resumeModal");
+  var openBtn = document.getElementById("resumeOpen");
+  if (!modal || !openBtn) return;
+
+  var closeBtn = document.getElementById("resumeClose");
+  var copyBtn = document.getElementById("resumeCopy");
+  var doc = modal.querySelector(".rdoc");
+
+  function open() {
+    modal.classList.add("open");
+    closeBtn.focus();
+  }
+
+  function close() {
+    modal.classList.remove("open");
+    openBtn.focus();
+  }
+
+  /* Plain-text version of the resume, for pasting into an email or ATS.
+     Uses textContent, not innerText. When the PDF renders, .rdoc is present in
+     the DOM but not laid out, and innerText of unrendered content is empty. */
+  function resumeText() {
+    var out = [];
+    doc.querySelectorAll("h3, h4, p, li, .rrole").forEach(function (el) {
+      if (el.closest(".rrole") && el !== el.closest(".rrole")) return;
+      var t = el.textContent.replace(/\s+/g, " ").trim();
+      if (!t) return;
+      out.push(el.tagName === "H4" ? "\n" + t.toUpperCase() : t);
+    });
+    return out.join("\n");
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text = resumeText();
+    copyText(text)
+      .then(function () { flash(copyBtn, "Copied"); })
+      .catch(function () { flash(copyBtn, copyFallback(text) ? "Copied" : "Select and copy"); });
+  });
+
+  openBtn.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("open")) close();
+  });
+})();
+</script>
+
+</body>
+</html>
