@@ -531,6 +531,13 @@
   }
   .cred h3 { font-size: 17px; margin-bottom: 3px; }
   .cred p { font-size: 15.5px; color: var(--muted); margin: 0; }
+  .cred ul.tight { margin: 6px 0 0; }
+  .cred ul.tight li { font-size: 15.5px; margin-bottom: 6px; }
+  .cred ul.tight li:last-child { margin-bottom: 0; }
+  .cred .where {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
+    color: var(--muted); display: block; margin-bottom: 3px;
+  }
 
   /* ---------- footer ---------- */
 
@@ -564,6 +571,7 @@
     <div class="navright">
       <nav class="navlinks">
         <a href="#casestudy">Case Study</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#howiwork">How I Work</a>
         <a href="#skills">Skills</a>
@@ -594,10 +602,13 @@
       people skip: the last mile, where a finding has to reach someone who can act on it. My
       projects start with a question the business cannot answer yet and end with a dashboard, a
       pipeline, or a tool that answers it without me in the room.</p>
-      <p>I am an Analyst Intern at SLAM Media Inc. in New York, June 2026 to present, running
+      <p>I was an Analyst Intern at SLAM Media Inc. in New York from June to August 2026, running
       marketing and e-commerce reporting across 11 data sources and building AI tools on top of
-      them. I finish my MS in Applied Analytics at Columbia in December 2026, and I am looking
-      for analytics and data scientist roles starting January 2027.</p>
+      them. Over the same summer I led an 8-person team end to end as Project Manager and Data
+      Scientist on my Columbia capstone, owning the scoping, the analysis, and the sponsor
+      conversations.</p>
+      <p>I am now finishing my MS in Applied Analytics at Columbia full time, graduating December
+      2026, and I am looking for analytics and data scientist roles starting January 2027.</p>
     </div>
     <div class="contactrow">
       <a class="chip" href="https://www.linkedin.com/in/sowris-kumar/" target="_blank" rel="noopener">
@@ -688,8 +699,8 @@
           <li>About 5 hours a week of manual metric lookups removed for the team.</li>
           <li>Business metrics across all 11 sources became queryable in plain language, with no
           dashboard training required.</li>
-          <li>Non-technical teammates now pull their own numbers instead of filing a request and
-          waiting.</li>
+          <li>By the end, non-technical teammates were pulling their own numbers instead of
+          filing a request and waiting.</li>
         </ul>
       </div>
 
@@ -703,13 +714,68 @@
 
       <div class="exhibit">
         <p class="sublabel">Second exhibit</p>
-        <h3>Turning 20,000+ Instagram Posts Into Structured Data</h3>
-        <p>SLAM's flagship Instagram account holds more than 20,000 posts full of information
+        <h3>Turning 31.6K+ Instagram Posts Into Structured Data</h3>
+        <p>SLAM's flagship Instagram account holds more than 31,000 posts full of information
         about athletes, teams, brands, and sports, none of it in a form anyone could count. I
         built an AI pipeline to extract that information from images and captions, then validated
         the output against source data. Adding confidence scoring and human-review flagging
         raised extraction reliability to about 85%. I also built the visuals that let leadership
         use the results without needing to know how the pipeline worked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="rail"><div class="label">Experience</div></div>
+    <div>
+      <h2>Where I Have Worked</h2>
+      <p class="deck">Three roles, most recent first. The SLAM work is written up in full above.</p>
+      <div class="creds">
+        <div class="cred">
+          <span class="when">Jun to Aug 2026</span>
+          <div>
+            <h3>Analyst Intern, SLAM Media Inc.</h3>
+            <span class="where">New York, NY</span>
+            <ul class="tight">
+              <li>Analyzed marketing and e-commerce performance across Shopify, Google Ads,
+              Facebook Ads, and GA4, inside a Databox stack integrating 11 data sources.</li>
+              <li>Built and maintained 20+ dashboards and recurring reports spanning sales, paid
+              marketing, web analytics, and support for leadership decisions.</li>
+              <li>Built the AI Databox-to-Slack assistant and the Instagram content pipeline, both
+              covered in the case study above.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">Mar to Jun 2025</span>
+          <div>
+            <h3>Operations and Media Strategist, ANS Guptha &amp; Sons</h3>
+            <span class="where">Tamil Nadu, India</span>
+            <ul class="tight">
+              <li>Ran the company Instagram presence, tracking page and post reach, engagement, and
+              follower growth to inform content decisions.</li>
+              <li>Oversaw daily operations across sales, inventory, and customer-facing work.</li>
+              <li>Supervised floor staff, delegating work to keep service consistent.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cred">
+          <span class="when">Nov 2023 to Feb 2024</span>
+          <div>
+            <h3>Data Science Intern, [24]7.ai</h3>
+            <ul class="tight">
+              <li>Implemented a perceptron learning algorithm and an L-layer neural network from
+              scratch in Python and NumPy, with full forward and backpropagation.</li>
+              <li>Ran an empirical study across 3 activation functions in TensorFlow, finding tanh
+              optimal for zero-centered data.</li>
+              <li>Diagnosed the vanishing-gradient problem, showing how initialization strategies
+              improved training stability.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -732,10 +798,11 @@
 
       <div class="projects">
         <div class="proj">
-          <span class="when">May 2026 to present &middot; Columbia Capstone &middot; Swift/JBS Brazil</span>
+          <span class="when">May to Aug 2026 &middot; Columbia Capstone &middot; Swift/JBS Brazil</span>
           <h3>Found the 69K Customers Worth Converting, Inside 123M Records</h3>
-          <p>Project Manager and Data Scientist on an 8-person team for Brazil's largest meat
-          retailer. Only 3% of a 5M customer base shopped both online and in store. I analyzed
+          <p>Led an 8-person cross-functional team end to end as Project Manager and Data
+          Scientist for Brazil's largest meat retailer, owning scoping, sponsor alignment, and
+          delivery. Only 3% of a 5M customer base shopped both online and in store. I analyzed
           123M+ records across 25 months and 17 tables and showed the bottleneck was conversion
           inflow, not retention, then built the targeting framework to fix it.</p>
           <span class="impact">69K target segment converting at 6.4x the base rate</span>
@@ -842,9 +909,11 @@
           </div>
         </div>
         <div class="skillgroup">
-          <h4>Databases</h4>
+          <h4>Data engineering and databases</h4>
           <div class="tags">
             <span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Neo4j</span>
+            <span class="tag">ETL/ELT pipelines</span><span class="tag">Relational data modeling</span>
+            <span class="tag">REST API integration</span><span class="tag">Data quality checks</span>
           </div>
         </div>
         <div class="skillgroup">
@@ -875,6 +944,14 @@
             <span class="tag">Fixed-effects regression</span><span class="tag">Discrete event simulation</span>
             <span class="tag">RFV segmentation</span><span class="tag">Hypothesis testing</span>
             <span class="tag">Model evaluation design</span><span class="tag">EDA and data cleaning</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Product and project</h4>
+          <div class="tags">
+            <span class="tag">Customer segmentation</span><span class="tag">Prioritization frameworks</span>
+            <span class="tag">Roadmapping</span><span class="tag">KPI definition</span>
+            <span class="tag">Cross-functional leadership</span><span class="tag">Stakeholder and sponsor alignment</span>
           </div>
         </div>
         <div class="skillgroup">
@@ -996,26 +1073,26 @@
           New York, NY &middot; +1 408 650 2149 &middot; sowriskumar@gmail.com<br>
           linkedin.com/in/sowris-kumar &middot; github.com/SowrisKumar
         </p>
-        <p class="rsummary">MS Applied Analytics candidate (Columbia) and analyst who turns
-        marketing, e-commerce, and customer data into dashboards and decisions. Strong in SQL,
-        Excel, Tableau, Power BI, Python, and marketing analytics (Google Ads, Meta Ads, GA4,
-        Shopify), with published analytical research.</p>
+        <p class="rsummary">MS Applied Analytics candidate (Columbia) across the full
+        data-to-decision stack: analytics, machine learning, and data pipelines, with proven
+        product and project leadership (managed an 8-person analytics team end-to-end). Turns data
+        into dashboards, models, and strategy that move business metrics.</p>
 
         <h4>Experience</h4>
         <div class="rrole">
           <b>Analyst Intern, SLAM Media Inc.</b>
-          <span>New York, NY &middot; June 2026 to present</span>
+          <span>New York, NY &middot; June 2026 to Aug 2026</span>
         </div>
         <ul>
-          <li>Analyze marketing and e-commerce performance across Shopify, Google Ads, Facebook
-          Ads, and GA4, 10+ integrated Databox sources, tracking ad spend, ROAS, conversion, and
+          <li>Analyzed marketing and e-commerce performance across Shopify, Google Ads, Facebook
+          Ads, and GA4, 11 integrated Databox sources, tracking ad spend, ROAS, conversion, and
           revenue to guide budget and campaign decisions.</li>
-          <li>Maintain 20+ Databox dashboards and recurring reports spanning sales, paid
+          <li>Built and maintained 20+ Databox dashboards and recurring reports across sales, paid
           marketing, web analytics, and Zendesk support for leadership decision-making.</li>
           <li>Automated an AI-powered Databox-to-Slack integration enabling plain-language metric
           queries, cutting manual lookups by ~5 hrs/week.</li>
-          <li>Developed an AI pipeline structuring content from SLAM's flagship Instagram
-          (20k+ posts) into queryable entity data: athletes, teams, brands, and sports.</li>
+          <li>Developed an AI pipeline structuring content from SLAM's flagship Instagram (31.6K+
+          posts) into queryable entity data: athletes, teams, brands, and sports.</li>
         </ul>
         <div class="rrole">
           <b>Data Science Intern, [24]7.ai</b>
@@ -1028,42 +1105,53 @@
         </ul>
 
         <h4>Selected Projects</h4>
-        <div class="rrole"><b>Omnichannel Growth Strategy, Swift/JBS Brazil (Columbia Capstone)</b></div>
+        <div class="rrole">
+          <b>Omnichannel Growth Strategy, Swift/JBS Brazil (Columbia Capstone)</b>
+        </div>
         <ul>
+          <li>Led an 8-person cross-functional team as Project Manager and Data Scientist across
+          the full lifecycle: scoping, sponsor alignment, analysis, and delivery, for Brazil's
+          largest meat retailer.</li>
           <li>Analyzed 123M+ customer records across 25 months to identify barriers to omnichannel
           adoption, revealing that low conversion inflow, not retention, was the primary growth
           bottleneck.</li>
           <li>Developed a customer prioritization framework for 2.57M customers, identifying a
-          69K-customer target segment that achieved a 6.4x higher conversion rate than the overall
-          customer base.</li>
-          <li>Delivered a data-driven CRM targeting strategy supporting an increase in omnichannel
-          penetration from 3% to 6%, quantifying a path to ~83.5K additional omnichannel
-          customers.</li>
+          69K-customer target segment with a 6.4x higher conversion rate than the overall base.</li>
+          <li>Delivered a data-driven CRM targeting strategy and roadmap supporting a 3% to 6%
+          omnichannel-penetration goal (~83.5K additional customers), aligned across CRM,
+          marketing, and tech teams.</li>
         </ul>
-        <div class="rrole"><b>Customer Experience &amp; NPS Analytics Dashboard</b></div>
+        <div class="rrole">
+          <b>Reddit Sentiment vs. Stock Market Dynamics</b>
+        </div>
         <ul>
-          <li>Designed an interactive dashboard analyzing NPS, churn, and service-recovery costs,
+          <li>Engineered an NLP pipeline over 430K+ Reddit posts and an ~18.7K firm-day panel
+          (VADER, fixed-effects regression, RF/XGBoost), finding sentiment predicts volatility
+          (p &lt; 0.01) but not returns: a risk signal, not a trading signal.</li>
+        </ul>
+        <div class="rrole">
+          <b>Urban Foot Traffic Analytics, Full-Stack Data Pipeline</b>
+        </div>
+        <ul>
+          <li>Designed an end-to-end pipeline integrating 3 public datasets (CitiBike, MTA, taxi;
+          10M+ records) with optimized SQL and PySpark to compute congestion metrics across 90+
+          NYC zones.</li>
+        </ul>
+        <div class="rrole">
+          <b>Customer Experience &amp; NPS Analytics Dashboard</b>
+        </div>
+        <ul>
+          <li>Built an interactive dashboard analyzing NPS, churn, and service-recovery costs,
           quantifying 3 satisfaction drivers via regression and prioritizing fixes projected to cut
           churn-related costs ~15%.</li>
         </ul>
-        <div class="rrole"><b>Urban Foot Traffic Analytics</b></div>
-        <ul>
-          <li>Engineered an end-to-end pipeline integrating 3 public datasets (CitiBike, MTA,
-          taxi) to compute zone and time-level congestion metrics across 90+ NYC zones.</li>
-        </ul>
-        <div class="rrole"><b>Construction &amp; HR Analytics Dashboards</b></div>
-        <ul>
-          <li>Modeled Excel KPI dashboards across 4 datasets each, budget variance, invoice aging,
-          headcount, with rule-based data-quality checks flagging duplicates and missing
-          values.</li>
-        </ul>
 
-        <h4>Technical Skills</h4>
-        <p class="rline"><b>Analytics &amp; BI:</b> Tableau, Power BI, Excel (PivotTables, dashboards), Databox, GA4</p>
-        <p class="rline"><b>Marketing &amp; E-commerce:</b> Google Ads, Facebook/Meta Ads, Shopify, ROAS &amp; conversion analysis</p>
-        <p class="rline"><b>Programming &amp; Querying:</b> SQL, Python (Pandas, NumPy, Matplotlib, Seaborn), Java</p>
-        <p class="rline"><b>Methods:</b> EDA, statistical modeling, regression &amp; correlation, hypothesis testing, data cleaning, KPI reporting</p>
-        <p class="rline"><b>Databases:</b> PostgreSQL, MongoDB, Neo4j</p>
+        <h4>Technical and Product Skills</h4>
+        <p class="rline"><b>Analytics &amp; BI:</b> SQL, Excel, Tableau, Power BI, Databox, GA4, EDA, KPI reporting</p>
+        <p class="rline"><b>Data Science &amp; ML:</b> Python (Pandas, NumPy, Scikit-learn), machine learning (Random Forest, XGBoost), NLP, CNNs, statistical modeling, hypothesis testing</p>
+        <p class="rline"><b>Data Engineering:</b> PySpark, ETL/ELT pipelines, relational data modeling, PostgreSQL, REST API integration, data quality</p>
+        <p class="rline"><b>Product &amp; Project:</b> Customer segmentation, prioritization frameworks, roadmapping, KPI definition, cross-functional leadership, stakeholder alignment, sponsor alignment</p>
+        <p class="rline"><b>Marketing &amp; E-commerce:</b> Google Ads, Meta Ads, Shopify, ROAS &amp; conversion analysis</p>
 
         <h4>Education</h4>
         <div class="rrole">
@@ -1077,8 +1165,8 @@
 
         <h4>Additional</h4>
         <p class="rline"><b>Certifications:</b> Deloitte Data Analytics Job Simulation (2025); AI &amp; Machine Learning, Google Developers / SmartInternz (2023)</p>
-        <p class="rline"><b>Publication:</b> CNN brain-tumor detection, Springer Studies in Big Data, Vol. 171 (2025)</p>
-        <p class="rline"><b>Activities:</b> Volunteer at Becoming I Foundation and Chinmaya Bal Sevak; interests in Sports Analytics, Basketball, F1, Anime</p>
+        <p class="rline"><b>Publication:</b> CNN brain-tumor detection (98% accuracy), Springer Studies in Big Data, Vol. 171 (2025)</p>
+        <p class="rline"><b>Activities:</b> Volunteer at Becoming I Foundation and Chinmaya Bal Sevak; interests in Sports Analytics, Basketball, F1</p>
       </article>
       </object>
     </div>
